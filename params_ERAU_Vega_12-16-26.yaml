@@ -1,0 +1,44 @@
+# Target (J2000)
+target_name : Vega
+RA : '18:36:56.33'
+DEC : '+38:47:01.2'
+
+# Date (UTC. Subtract 4h for EDT, subtract 5h for EST. 1am UTC = 9pm EDT)
+year: 2026
+month: 11
+day: 30
+hour: 01
+minute: 00
+seconds: 0
+
+# satellite - only starlink for now
+# satArea : 3.14159  # https://www.aanda.org/articles/aa/full_html/2020/04/aa37501-20/aa37501-20.html
+# albedo : 0.25
+# cross_section = area*albedo
+cross_section: 0.075
+
+# Observer
+# Daytona Beach
+lat : 29.188281
+lon : -81.048327
+alt : 40.
+horizon_limit : 20 #degrees, this is the lowest altitude angle the telescope can observe
+
+# Search Radius and FoV
+filter_check_interval: 100 #seconds, this is how often the search filter checks for sats inside the max search radius
+max_search_radius: 5. #degrees, this is the maximum search radius around the FoV
+fov_size : 0.25  # degrees, this is the size of the FoV itself (use 0.25 for 1-M Telescope FOV)
+duration : 3600 #3600  # seconds
+
+# Plots
+Mmin : 0
+Mmax : 10
+plotDir : './plots_field/'
+plot_theme : dark #dark or light theme
+colorbar_bounds : static #static or dynamic, this determines colorbar scaling (static uses Mmin and Mmax, dynamic uses per-run min and max mag values) 
+dec_axis : normal #normal or inverted
+ra_axis: normal #normal or inverted
+fdir: './plots'
+TLEdir: './TLE'
+
+verbose: 1
